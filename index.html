@@ -73,11 +73,11 @@ nav ul a:hover{color:var(--gold)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
 .filters button{font:500 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ivory);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--gold);color:#0A0A0B;border-color:var(--gold)}
-.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:start}
-.reel.wide{grid-column:span 2}
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px;align-items:start}
+
 @media(max-width:700px){.reel.wide{grid-column:auto}}
 .reel[hidden]{display:none}
-.vid{background:#000;border-radius:8px;overflow:hidden;aspect-ratio:9/16;border:1px solid var(--line);max-width:360px;margin:0 auto}
+.vid{background:#000;border-radius:8px;overflow:hidden;aspect-ratio:9/16;border:1px solid var(--line);max-width:360px;margin:0}
 .reel.wide .vid{aspect-ratio:16/9;max-width:none}
 .vid video{width:100%;height:100%;object-fit:cover;display:block}
 .reel h3{margin-top:18px}
@@ -103,7 +103,7 @@ footer{padding:0 0 44px;color:var(--muted);font-size:.9rem}
 .strip li h3{font-size:.9rem;margin:14px 0 6px;color:var(--gold)}
 .strip li p{font-size:.88rem;color:var(--muted);line-height:1.5}
 .frame{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000;cursor:zoom-in;aspect-ratio:9/16}
-.frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .frame:hover img{transform:scale(1.04)}
 .sn{position:absolute;left:8px;top:8px;font:500 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;background:#0A0A0Bcc;color:var(--gold);padding:4px 8px;border-radius:3px}
 dialog{background:var(--bg);color:var(--ivory);border:1px solid var(--gold);border-radius:10px;padding:18px;max-width:min(92vw,480px);margin:auto;text-align:center}
@@ -117,6 +117,14 @@ dialog p{margin:12px auto 0;font-size:.92rem;color:var(--muted)}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:0 20px 14px}
   .strip li{flex:0 0 62%;max-width:260px;scroll-snap-align:start}
 }
+
+.sbh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 20px}
+.sbt{font-size:1.05rem;margin:0}
+.sb2{margin-top:64px}
+.strip.wide{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.strip.wide .frame{aspect-ratio:16/9}
+.frame.contain img{object-fit:contain;background:#000}
+@media(max-width:900px){.strip.wide{display:flex}.strip.wide li{flex:0 0 82%;max-width:380px}}
 /* ---------- phone layout ---------- */
 @media(max-width:700px){
   body{font-size:1rem}
@@ -193,6 +201,7 @@ dialog p{margin:12px auto 0;font-size:.92rem;color:var(--muted)}
     <button aria-pressed="false" data-f="product">Product Ads</button>
     <button aria-pressed="false" data-f="ugc">AI UGC</button>
     <button aria-pressed="false" data-f="cinematic">Cinematic Brand</button>
+    <button aria-pressed="false" data-f="wellness">Supplement and Wellness</button>
   </div>
   <div class="reels">
     <article class="reel" data-cat="beauty product">
@@ -225,6 +234,13 @@ dialog p{margin:12px auto 0;font-size:.92rem;color:var(--muted)}
       <p>A showcase of the VÉRON Prestige Automatic wristwatch as a symbol of luxury, precision, elegance and timeless sophistication.</p>
       <p class="goal"><b>Goal:</b> Capture attention, highlight the watch's premium design, build brand appeal and create a desire to own it.</p>
     </article>
+    <article class="reel wide" id="reel-6" data-cat="product wellness">
+      <div class="vid"><video controls preload="metadata" playsinline><source src="videos/video-6.mp4#t=0.5" type="video/mp4"></video></div>
+      <h3>AI Supplement Commercial Video Ad</h3>
+      <p>A cinematic AI-generated commercial showcasing ÉLANE Collagen Peptides through premium product visuals, ingredient close-ups, preparation scenes and an educational voiceover highlighting collagen and its potential benefits.</p>
+      <p class="goal"><b>Goal:</b> Introduce ÉLANE Collagen Peptides as a premium everyday wellness supplement, educate consumers about collagen and its potential skin benefits, and encourage them to consider making it part of their daily routine.</p>
+    </article>
+
 
   </div>
 </div></section>
@@ -232,14 +248,25 @@ dialog p{margin:12px auto 0;font-size:.92rem;color:var(--muted)}
 <section id="storyboard"><div class="wrap">
   <span class="tc">00:03 · Storyboard</span>
   <h2>The storyboard: from idea to final cut</h2>
-  <p class="lead">Five key frames from the AI UGC Skincare Content Video, showing how the ad moves from a relatable problem to a clear call to action. <a class="inl" href="#reel-3" id="seeFinal">Watch the final video</a></p>
+  <p class="lead">Key frames from two of my ads, showing how each moves from an idea to a finished commercial. Tap any frame to enlarge it.</p>
+  <div class="sbh"><h3 class="sbt">AI UGC Skincare Content Video</h3><a class="inl seeFinal" href="#reel-3">Watch the final video</a></div>
   <ol class="strip">
-      <li><button class="frame" data-i="0" aria-label="Open scene 1: Hook"><img src="images/story-1.jpg" alt="Creator holding Olay Vitamin C Body Lotion with a surprised expression and the text Dull skin" loading="lazy"><span class="sn">Scene 01</span></button><h3>Hook</h3><p>A relatable skin concern opens the ad: “Dull skin?”</p></li>
-      <li><button class="frame" data-i="1" aria-label="Open scene 2: Product intro"><img src="images/story-2.jpg" alt="Creator smiling and holding the Olay Vitamin C Brightening Body Lotion bottle" loading="lazy"><span class="sn">Scene 02</span></button><h3>Product intro</h3><p>The product is introduced with its key ingredients: Vitamin C + Niacinamide.</p></li>
-      <li><button class="frame" data-i="2" aria-label="Open scene 3: Texture demo"><img src="images/story-3.jpg" alt="Split frame of lotion pumped into a palm and smoothed over an arm" loading="lazy"><span class="sn">Scene 03</span></button><h3>Texture demo</h3><p>Close-ups show the pump and the lotion on skin: lightweight, silky and non-greasy.</p></li>
-      <li><button class="frame" data-i="3" aria-label="Open scene 4: Benefits"><img src="images/story-4.jpg" alt="Creator applying lotion to her arm with benefit callouts beside her" loading="lazy"><span class="sn">Scene 04</span></button><h3>Benefits</h3><p>Application with benefit callouts: Vitamin C brightens, Niacinamide helps fade the look of dark spots, and the lotion hydrates.</p></li>
-      <li><button class="frame" data-i="4" aria-label="Open scene 5: Call to action"><img src="images/story-5.jpg" alt="Creator holding the lotion with a 2X brighter-looking skin headline" loading="lazy"><span class="sn">Scene 05</span></button><h3>Call to action</h3><p>The closing frame holds the product with a headline claim and the brand lockup.</p></li>
+      <li><button class="frame" data-i="0" aria-label="Open scene 1: Hook"><img src="images/story-1.jpg" alt="Creator holding Olay Vitamin C Body Lotion with a surprised expression and the text Dull skin"><span class="sn">Scene 01</span></button><h3>Hook</h3><p>A relatable skin concern opens the ad: “Dull skin?”</p></li>
+      <li><button class="frame" data-i="1" aria-label="Open scene 2: Product intro"><img src="images/story-2.jpg" alt="Creator smiling and holding the Olay Vitamin C Brightening Body Lotion bottle"><span class="sn">Scene 02</span></button><h3>Product intro</h3><p>The product is introduced with its key ingredients: Vitamin C + Niacinamide.</p></li>
+      <li><button class="frame" data-i="2" aria-label="Open scene 3: Texture demo"><img src="images/story-3.jpg" alt="Split frame of lotion pumped into a palm and smoothed over an arm"><span class="sn">Scene 03</span></button><h3>Texture demo</h3><p>Close-ups show the pump and the lotion on skin: lightweight, silky and non-greasy.</p></li>
+      <li><button class="frame" data-i="3" aria-label="Open scene 4: Benefits"><img src="images/story-4.jpg" alt="Creator applying lotion to her arm with benefit callouts beside her"><span class="sn">Scene 04</span></button><h3>Benefits</h3><p>Application with benefit callouts: Vitamin C brightens, Niacinamide helps fade the look of dark spots, and the lotion hydrates.</p></li>
+      <li><button class="frame" data-i="4" aria-label="Open scene 5: Call to action"><img src="images/story-5.jpg" alt="Creator holding the lotion with a 2X brighter-looking skin headline"><span class="sn">Scene 05</span></button><h3>Call to action</h3><p>The closing frame holds the product with a headline claim and the brand lockup.</p></li>
   </ol>
+  <div class="sbh sb2"><h3 class="sbt">AI Supplement Commercial Video Ad</h3><a class="inl seeFinal" href="#reel-6">Watch the final video</a></div>
+  <ol class="strip wide">
+      <li><button class="frame contain" aria-label="Open scene 1: Product reveal"><img src="images/supp-1.jpg" alt="Vertical hero shot of the ÉLANE Wellness Collagen Peptides jar on a stone podium"><span class="sn">Scene 01</span></button><h3>Product reveal</h3><p>A premium hero shot introduces the ÉLANE Collagen Peptides jar in warm, natural light.</p></li>
+      <li><button class="frame" aria-label="Open scene 2: Ingredient close-up"><img src="images/supp-2.jpg" alt="Collagen powder pouring from a spoon into a ceramic bowl"><span class="sn">Scene 02</span></button><h3>Ingredient close-up</h3><p>Powder is poured from a spoon into a bowl to show its fine, soft texture.</p></li>
+      <li><button class="frame" aria-label="Open scene 3: Preparation"><img src="images/supp-3.jpg" alt="Bowl of collagen powder beside a glass of water and the ÉLANE jar"><span class="sn">Scene 03</span></button><h3>Preparation</h3><p>A bowl of powder, a glass of water and the jar set up the daily preparation.</p></li>
+      <li><button class="frame" aria-label="Open scene 4: Daily ritual"><img src="images/supp-4.jpg" alt="A hand holding a glass of mixed collagen drink beside the ÉLANE jar in a bright kitchen"><span class="sn">Scene 04</span></button><h3>Daily ritual</h3><p>A hand reaches for the mixed glass, placing the supplement in a real everyday routine.</p></li>
+      <li><button class="frame" aria-label="Open scene 5: Wellness styling"><img src="images/supp-5.jpg" alt="The ÉLANE jar on a stone slab with a bowl of powder, orange slices and a glass of water"><span class="sn">Scene 05</span></button><h3>Wellness styling</h3><p>A styled shot of the jar with powder, citrus and water completes the wellness story.</p></li>
+      <li><button class="frame" aria-label="Open scene 6: Brand close"><img src="images/supp-6.jpg" alt="ÉLANE Wellness Collagen Peptides brand card with the jar and tagline"><span class="sn">Scene 06</span></button><h3>Brand close</h3><p>The closing card presents the ÉLANE Wellness brand and its tagline.</p></li>
+  </ol>
+
 </div></section>
 
 <dialog id="lb" aria-label="Storyboard viewer">
@@ -282,7 +309,7 @@ dialog p{margin:12px auto 0;font-size:.92rem;color:var(--muted)}
     <span class="tc">Final scene</span>
     <h2>Have a big idea?</h2>
     <p>Let's turn your next big idea into something unforgettable.</p>
-    <div class="btns"><a class="btn" href="https://www.linkedin.com/in/ade-wale" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+    <div class="btns"><a class="btn" id="emailBtn" href="mailto:adewalex2468@gmail.com?subject=Video%20project%20enquiry">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/ade-wale" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
   </div>
   <footer>© 2026 ADE WALE</footer>
 </div></section>
@@ -304,15 +331,26 @@ dialog p{margin:12px auto 0;font-size:.92rem;color:var(--muted)}
 </script>
 <script>
 (function(){
-  var frames=[].slice.call(document.querySelectorAll('.frame')),lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),cur=0;
-  function show(i){cur=(i+frames.length)%frames.length;var f=frames[cur].querySelector('img'),h=frames[cur].parentNode.querySelector('h3').textContent;img.src=f.src;img.alt=f.alt;cap.textContent='Scene 0'+(cur+1)+' · '+h}
-  frames.forEach(function(b,i){b.addEventListener('click',function(){show(i);if(lb.showModal)lb.showModal()})});
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),list=[],cur=0;
+  function show(i){cur=(i+list.length)%list.length;var b=list[cur],f=b.querySelector('img'),h=b.parentNode.querySelector('h3').textContent;img.src=f.src;img.alt=f.alt;cap.textContent='Scene 0'+(cur+1)+' · '+h}
+  document.querySelectorAll('.frame').forEach(function(b){b.addEventListener('click',function(){list=[].slice.call(b.closest('.strip').querySelectorAll('.frame'));show(list.indexOf(b));if(lb.showModal)lb.showModal()})});
   document.getElementById('lbClose').onclick=function(){lb.close()};
   document.getElementById('lbPrev').onclick=function(){show(cur-1)};
   document.getElementById('lbNext').onclick=function(){show(cur+1)};
   lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
   lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-  document.getElementById('seeFinal').addEventListener('click',function(){var all=document.querySelector('.filters button[data-f="all"]');if(all)all.click()});
+  document.querySelectorAll('.seeFinal').forEach(function(a){a.addEventListener('click',function(){var all=document.querySelector('.filters button[data-f="all"]');if(all)all.click()})});
+})();
+</script>
+<script>
+(function(){
+  var mail='adewalex2468@gmail.com',eb=document.getElementById('emailBtn');
+  eb.addEventListener('click',function(e){
+    if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      e.preventDefault();
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+mail+'&su=Video%20project%20enquiry','_blank','noopener');
+    }
+  });
 })();
 </script>
 </body>
